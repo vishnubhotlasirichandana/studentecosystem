@@ -8,8 +8,18 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('feed');
 
-  // Fallback image if user didn't upload one
   const userImage = user.avatar || "https://api.dicebear.com/9.x/avataaars/svg?seed=Fallback";
+
+  // Navigation Handlers with Debugging
+  const goToProjects = () => {
+    console.log("Navigating to Projects..."); // Check your console
+    navigate('/projects');
+  };
+
+  const goToJobs = () => {
+    console.log("Navigating to Jobs...");
+    navigate('/jobs');
+  };
 
   const posts = [
     { id: 1, author: "Sarah Johnson", avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=Sarah", role: "CS Course", time: "2h ago", content: "Just finished my first ML project! Happy to share my experience.", image: "https://img.freepik.com/free-vector/artificial-intelligence-concept-illustration_114360-1435.jpg", likes: 24, comments: 7 },
@@ -31,7 +41,6 @@ const Dashboard = () => {
                 <h2 style={{color: 'white', marginBottom: '4px'}}>Welcome back,</h2>
                 <p style={{color: 'rgba(255,255,255,0.9)', fontSize: '1.1rem'}}>{user.name}</p>
               </div>
-              {/* Clickable Avatar to go to Profile */}
               <img 
                 src={userImage} 
                 alt="Profile" 
@@ -82,9 +91,26 @@ const Dashboard = () => {
 
       <div className="bottom-nav">
         <div className="nav-item active"><Home size={24} strokeWidth={2.5} /><span>Home</span></div>
-        <div className="nav-item"><Briefcase size={24} /><span>Jobs</span></div>
-        <div className="fab-container"><div className="fab-btn"><Plus size={28} strokeWidth={3} /></div></div>
-        <div className="nav-item"><Folder size={24} /><span>Projects</span></div>
+        
+        {/* Jobs Link */}
+        <div className="nav-item" onClick={goToJobs} style={{ cursor: 'pointer' }}>
+          <Briefcase size={24} />
+          <span>Jobs</span>
+        </div>
+        
+        {/* Floating Plus Button (Pointer Events None in CSS handles overlap) */}
+        <div className="fab-container">
+          <div className="fab-btn">
+            <Plus size={28} strokeWidth={3} />
+          </div>
+        </div>
+
+        {/* Projects Link - Fixed */}
+        <div className="nav-item" onClick={goToProjects} style={{ cursor: 'pointer' }}>
+          <Folder size={24} />
+          <span>Projects</span>
+        </div>
+        
         <div className="nav-item"><Bell size={24} /><span>Notices</span></div>
       </div>
     </div>

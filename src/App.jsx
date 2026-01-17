@@ -7,11 +7,12 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
+import Jobs from './pages/Jobs';
+import Projects from './pages/Projects'; 
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useUser();
-  // Redirect to Splash if not authenticated
   if (!user.isAuthenticated) {
     return <Navigate to="/" replace />;
   }
@@ -41,6 +42,20 @@ function App() {
                 <Profile />
               </ProtectedRoute>
             } />
+
+            <Route path="/jobs" element={
+              <ProtectedRoute>
+                <Jobs />
+              </ProtectedRoute>
+            } />
+
+            {/* NEW: Projects Route */}
+            <Route path="/projects" element={
+              <ProtectedRoute>
+                <Projects />
+              </ProtectedRoute>
+            } />
+
           </Routes>
         </Router>
       </div>
