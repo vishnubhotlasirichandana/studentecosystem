@@ -9,6 +9,8 @@ import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
 import Jobs from './pages/Jobs';
 import Projects from './pages/Projects'; 
+import Notices from './pages/Notices';
+import CreatePost from './pages/CreatePost';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
@@ -48,13 +50,17 @@ function App() {
                 <Jobs />
               </ProtectedRoute>
             } />
-
-            {/* NEW: Projects Route */}
             <Route path="/projects" element={
               <ProtectedRoute>
                 <Projects />
               </ProtectedRoute>
             } />
+            <Route path="/notices" element={
+              <ProtectedRoute>
+                <Notices />
+              </ProtectedRoute>
+            } />
+            <Route path="/create-post" element={<ProtectedRoute><CreatePost /></ProtectedRoute>} />
 
           </Routes>
         </Router>

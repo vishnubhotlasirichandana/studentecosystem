@@ -12,19 +12,17 @@ const Projects = () => {
   const [appliedProject, setAppliedProject] = useState(null);
 
   // --- NAVIGATION FIX (ROBUST) ---
-  // We use setTimeout to ensure this runs AFTER the browser 
-  // tries to restore the previous scroll position.
   useEffect(() => {
     const timer = setTimeout(() => {
       window.scrollTo(0, 0);
-    }, 10); // Small delay fixes the "blank page" glitch
+    }, 10); 
 
     // Reset application state every time we visit
     setAppliedProject(null);
     setSearchTerm('');
 
     return () => clearTimeout(timer);
-  }, [location]); // Dependency on 'location' ensures it runs on every visit
+  }, [location]); 
 
   const projects = [
     {
@@ -61,7 +59,6 @@ const Projects = () => {
 
   const handleJoin = (project) => {
     setAppliedProject(project);
-    // Force scroll to top immediately when switching views inside the page
     setTimeout(() => window.scrollTo(0, 0), 10);
   };
 
@@ -167,11 +164,27 @@ const Projects = () => {
 
       {/* Navigation */}
       <div className="bottom-nav">
-        <div className="nav-item" onClick={() => navigate('/dashboard')}><Home size={24} /><span>Home</span></div>
-        <div className="nav-item" onClick={() => navigate('/jobs')}><Briefcase size={24} /><span>Jobs</span></div>
-        <div className="fab-container"><div className="fab-btn"><Plus size={28} strokeWidth={3} /></div></div>
-        <div className="nav-item active-blue"><Folder size={24} strokeWidth={2.5} /><span>Projects</span></div>
-        <div className="nav-item"><Bell size={24} /><span>Notices</span></div>
+        <div className="nav-item" onClick={() => navigate('/dashboard')} style={{ cursor: 'pointer' }}>
+            <Home size={24} /><span>Home</span>
+        </div>
+        <div className="nav-item" onClick={() => navigate('/jobs')} style={{ cursor: 'pointer' }}>
+            <Briefcase size={24} /><span>Jobs</span>
+        </div>
+        
+        {/* Updated Create Post Button */}
+        <div className="fab-container">
+            <div className="fab-btn" onClick={() => navigate('/create-post')}>
+              <Plus size={28} strokeWidth={3} />
+            </div>
+        </div>
+        
+        <div className="nav-item active-blue" onClick={() => navigate('/projects')} style={{ cursor: 'pointer' }}>
+            <Folder size={24} strokeWidth={2.5} /><span>Projects</span>
+        </div>
+        
+        <div className="nav-item" onClick={() => navigate('/notices')} style={{ cursor: 'pointer' }}>
+            <Bell size={24} /><span>Notices</span>
+        </div>
       </div>
     </div>
   );

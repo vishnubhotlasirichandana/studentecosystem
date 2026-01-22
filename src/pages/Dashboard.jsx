@@ -12,7 +12,7 @@ const Dashboard = () => {
 
   // Navigation Handlers with Debugging
   const goToProjects = () => {
-    console.log("Navigating to Projects..."); // Check your console
+    console.log("Navigating to Projects...");
     navigate('/projects');
   };
 
@@ -90,7 +90,10 @@ const Dashboard = () => {
       </div>
 
       <div className="bottom-nav">
-        <div className="nav-item active"><Home size={24} strokeWidth={2.5} /><span>Home</span></div>
+        <div className="nav-item active">
+          <Home size={24} strokeWidth={2.5} />
+          <span>Home</span>
+        </div>
         
         {/* Jobs Link */}
         <div className="nav-item" onClick={goToJobs} style={{ cursor: 'pointer' }}>
@@ -98,20 +101,24 @@ const Dashboard = () => {
           <span>Jobs</span>
         </div>
         
-        {/* Floating Plus Button (Pointer Events None in CSS handles overlap) */}
+        {/* Floating Plus Button - Updated to Navigate to Create Post */}
         <div className="fab-container">
-          <div className="fab-btn">
+          <div className="fab-btn" onClick={() => navigate('/create-post')}>
             <Plus size={28} strokeWidth={3} />
           </div>
         </div>
 
-        {/* Projects Link - Fixed */}
+        {/* Projects Link */}
         <div className="nav-item" onClick={goToProjects} style={{ cursor: 'pointer' }}>
           <Folder size={24} />
           <span>Projects</span>
         </div>
         
-        <div className="nav-item"><Bell size={24} /><span>Notices</span></div>
+        {/* Notices Link */}
+        <div className="nav-item" onClick={() => navigate('/notices')} style={{ cursor: 'pointer' }}>
+          <Bell size={24} />
+          <span>Notices</span>
+        </div>
       </div>
     </div>
   );

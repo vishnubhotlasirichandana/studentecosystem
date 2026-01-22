@@ -144,21 +144,21 @@ const Jobs = () => {
           <span>Jobs</span>
         </div>
         
+        {/* Floating Plus Button - Updated to Navigate to Create Post */}
         <div className="fab-container">
-          <div className="fab-btn">
+          <div className="fab-btn" onClick={() => navigate('/create-post')}>
             <Plus size={28} strokeWidth={3} />
           </div>
         </div>
 
-        {/* --- FIXED: Added Navigation to Projects --- */}
         <div className="nav-item" onClick={() => navigate('/projects')} style={{ cursor: 'pointer' }}>
           <Folder size={24} />
           <span>Projects</span>
         </div>
 
-        <div className="nav-item">
-          <Bell size={24} />
-          <span>Notices</span>
+        <div className="nav-item" onClick={() => navigate('/notices')} style={{ cursor: 'pointer' }}>
+            <Bell size={24} />
+            <span>Notices</span>
         </div>
       </div>
     </div>
